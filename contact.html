@@ -1,57 +1,79 @@
-<button type="submit" id="submitBtn">送出留言</button>
-<p id="result"></p>
+HTML
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>聯絡我們 - 小太陽咖啡館</title>
+</head>
+<body>
+  <main>
+    <h1>聯絡我們</h1>
+    <form id="contactForm">
+      <p>
+        <label for="name">姓名：</label><br />
+        <input type="text" id="name" name="name" required />
+      </p>
+      <p>
+        <label for="phone">電話：</label><br />
+        <input type="tel" id="phone" name="phone" required />
+      </p>
+      <p>
+        <label for="email">EMAIL：</label><br />
+        <input type="email" id="email" name="email" required />
+      </p>
+      <p>
+        <label for="message">聯絡內容：</label><br />
+        <textarea id="message" name="message" rows="5" required></textarea>
+      </p>
+      <button type="submit" id="submitBtn">送出留言</button>
+      <p id="result"></p>
+    </form>
+  </main>
 
-</form>
-</main>
+  <footer>
+    <p>© 2026 小太陽咖啡館</p>
+    <p>期待您的光臨 🌞</p>
+  </footer>
 
-<footer>
-<p>© 2026 小太陽咖啡館</p>
-<p>期待您的光臨 ☀️</p>
-</footer>
+  <script>
+    const gasUrl = "https://script.google.com/macros/s/AKfycbxlkX4LhYPTTgb6Fg2hTsqyoNliXH2H_tZQv26KCw3SeVMjarM8eU4R56sd4OuYw5z/exec";
+    const form = document.getElementById("contactForm");
 
-<script>
-const gasUrl = "https://script.google.com/macros/s/AKfycbxlkX4LhYPTTgb6Fg2hTsqyoNliXH2H_tZQv26KCw3SeVMjarM8eU4R56sD4oUyYW5z/exec";
+    form.addEventListener("submit", async function (event) {
+      event.preventDefault();
 
-const form = document.getElementById("contactForm");
+      const button = document.getElementById("submitBtn");
+      const result = document.getElementById("result");
 
-form.addEventListener("submit", async function(event) {
-  event.preventDefault();
+      const data = {
+        name: document.getElementById("name").value,
+        phone: document.getElementById("phone").value,
+        email: document.getElementById("email").value,
+        message: document.getElementById("message").value
+      };
 
-  const button = document.getElementById("submitBtn");
-  const result = document.getElementById("result");
+      button.disabled = true;
+      result.innerText = "正在送出，請稍候……";
 
-  const data = {
-    name: document.getElementById("name").value,
-    phone: document.getElementById("phone").value,
-    email: document.getElementById("email").value,
-    message: document.getElementById("message").value
-  };
+      try {
+        await fetch(gasUrl, {
+          method: "POST",
+          mode: "no-cors",
+          headers: {
+            "Content-Type": "text/plain;charset=utf-8"
+          },
+          body: JSON.stringify(data)
+        });
 
-  button.disabled = true;
-  result.innerText = "正在送出，請稍候……";
-
-  try {
-    await fetch(gasUrl, {
-      method: "POST",
-      mode: "no-cors",
-      headers: {
-        "Content-Type": "text/plain;charset=utf-8"
-      },
-      body: JSON.stringify(data)
+        result.innerText = "已送出請求！請稍後確認信箱是否收到留言。";
+        form.reset();
+      } catch (error) {
+        result.innerText = "送出時發生錯誤，請稍後再試。";
+      } finally {
+        button.disabled = false;
+      }
     });
-
-    result.innerText =
-      "已送出請求！請稍後確認信箱是否收到留言。";
-
-    form.reset();
-
-  } catch (error) {
-    result.innerText = "送出時發生錯誤，請稍後再試。";
-  }
-
-  button.disabled = false;
-});
-</script>
-
+  </script>
 </body>
 </html>
